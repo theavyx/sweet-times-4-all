@@ -1,11 +1,11 @@
 // Sweet Times 4 All — About Us Section
 // Family-owned story: Randy & Selene, one stop party shop, stress-free booking
-// Mascot: sitting unicorn (mascot_sitting) placed beside the text
+// Founders photo (Selene & Randy) placed beside the story text
 
 import { motion } from "framer-motion";
 import { Heart, Star, Sparkles } from "lucide-react";
 
-const MASCOT_SITTING = "/images/brand/mascot_sitting.png";
+const FOUNDERS_PHOTO = "/images/team/team-founders-01.webp";
 
 const values = [
   {
@@ -100,33 +100,47 @@ export default function MissionSection() {
               the fun, the food, and the full experience so you can focus on what matters most: making
               memories with the people you love.
             </p>
+            <p
+              className="text-gray-600 leading-relaxed mt-5"
+              style={{ fontFamily: "'Nunito', sans-serif", fontSize: "1.05rem", lineHeight: 1.8 }}
+            >
+              It started with just two people and a big dream — bringing joy as clowns,
+              Cupcake and Sammy. Over 15 years, we discovered incredible people who joined
+              our team, and we listened to our clients; their requests inspired us to expand
+              our offerings. Today, every service we provide is something we built from their
+              needs. We take the headache and the hassle so you can enjoy your event. That's
+              why we created your One-Stop Party Shop.
+            </p>
           </motion.div>
 
-          {/* Sitting mascot */}
+          {/* Founders photo — Selene & Randy */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, rotate: 5 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "backOut" }}
             className="flex-shrink-0 relative"
           >
             <div
-              className="absolute inset-0 rounded-full"
+              className="absolute inset-0 rounded-3xl"
               style={{
                 background: "radial-gradient(circle, oklch(0.72 0.22 340 / 0.15) 0%, transparent 70%)",
-                transform: "scale(1.2)",
+                transform: "scale(1.15)",
               }}
             />
             <img
-              src={MASCOT_SITTING}
-              alt="Sweet Times 4 All Mascot"
+              src={FOUNDERS_PHOTO}
+              alt="Selene and Randy Munro, founders of Sweet Times 4 All"
               loading="lazy"
               decoding="async"
+              className="relative"
               style={{
-                width: "clamp(180px, 28vw, 300px)",
-                height: "clamp(180px, 28vw, 300px)",
-                objectFit: "contain",
-                filter: "drop-shadow(0 8px 24px rgba(0,0,0,0.15))",
+                width: "clamp(260px, 38vw, 420px)",
+                aspectRatio: "10 / 9",
+                objectFit: "cover",
+                objectPosition: "center center",
+                borderRadius: "1.5rem",
+                boxShadow: "0 10px 30px rgba(0,0,0,0.15)",
               }}
             />
           </motion.div>

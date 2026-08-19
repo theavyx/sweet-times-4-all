@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone, ChevronDown, Bell, Instagram } from "lucide-react";
 import { toast } from "sonner";
 
-const LOGO_URL = "/images/brand/logo_original.png";
+const LOGO_URL = "/images/brand/logo_original.webp";
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -14,7 +14,8 @@ const navItems = [
     label: "Services",
     href: "#services",
     dropdown: [
-      { label: "All Services", href: "#services" },
+      { label: "Live Entertainment", href: "#entertainment" },
+      { label: "Party Art & Activities", href: "#services" },
       { label: "Build Your Party", href: "#builder" },
       { label: "Packages", href: "#packages" },
     ],

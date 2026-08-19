@@ -6,9 +6,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Phone } from "lucide-react";
-import { images } from "@/lib/images";
+import { images, clientGallery } from "@/lib/images";
 
-const MASCOT_COTTON_CANDY = "/images/brand/mascot_cotton_candy.png";
+const MASCOT_COTTON_CANDY = "/images/brand/mascot_cotton_candy.webp";
 
 interface CateringItem {
   id: string;
@@ -46,6 +46,24 @@ const items: Record<Category, CateringItem[]> = {
       thumbnail: images.food.nachoBar,
       flyerImage: images.food.nachoBar,
       details: ["50 servings available", "Chips, cheese, jalapeños, salsa", "Perfect for large groups", "Customizable toppings"],
+    },
+    {
+      id: "mexican-corn",
+      name: "Mexican Corn",
+      emoji: "🌽",
+      tagline: "Street-style elote for your guests",
+      thumbnail: clientGallery.concessions[0],
+      flyerImage: clientGallery.concessions[0],
+      details: ["2 hours / 50 servings — $350", "Street-style preparation", "Served fresh on site"],
+    },
+    {
+      id: "ice-cream-cart",
+      name: "Ice Cream Cart",
+      emoji: "🍦",
+      tagline: "A rolling ice cream stop for the party",
+      thumbnail: clientGallery.concessions[1],
+      flyerImage: clientGallery.concessions[1],
+      details: ["Cart brought to your event", "Ask for current pricing and flavors"],
     },
     {
       id: "aguas-frescas",
@@ -95,6 +113,33 @@ const items: Record<Category, CateringItem[]> = {
   ],
   concessions: [
     {
+      id: "cotton-candy-concession",
+      name: "Cotton Candy Cart",
+      emoji: "🍬",
+      tagline: "Fresh-spun cotton candy for the crowd",
+      thumbnail: clientGallery.cottonCandyArt[0],
+      flyerImage: clientGallery.cottonCandyArt[0],
+      details: ["2 hours / up to 100 — $300", "3 hours / up to 200 — $450", "Spun fresh on site"],
+    },
+    {
+      id: "popcorn-concession",
+      name: "Popcorn Cart",
+      emoji: "🍿",
+      tagline: "Hot buttered popcorn, served fresh",
+      thumbnail: clientGallery.concessions[0],
+      flyerImage: clientGallery.concessions[0],
+      details: ["2 hours / up to 100 — $300", "3 hours / up to 200 — $450"],
+    },
+    {
+      id: "margarita-bar",
+      name: "Margarita Bar",
+      emoji: "🍹",
+      tagline: "Full set-up with a bartender",
+      thumbnail: images.budget.margaritaMachine,
+      flyerImage: images.budget.margaritaMachine,
+      details: ["Full set up with bartender — $550", "Adults only", "Ask about flavors"],
+    },
+    {
       id: "snow-time",
       name: "Snow Time",
       emoji: "❄️",
@@ -137,6 +182,33 @@ const items: Record<Category, CateringItem[]> = {
       thumbnail: images.food.sundayBar,
       flyerImage: images.food.sundayBar,
       details: ["Multiple ice cream flavors", "Full topping bar", "Whipped cream, sprinkles & more", "Crowd favorite!"],
+    },
+    {
+      id: "chocolate-fountain",
+      name: "Chocolate Fountain",
+      emoji: "🍫",
+      tagline: "A flowing centrepiece guests love",
+      thumbnail: images.food.sundayBar,
+      flyerImage: images.food.sundayBar,
+      details: ["2 hours — $450", "Dippers included", "A showpiece for the dessert table"],
+    },
+    {
+      id: "hot-chocolate-bar",
+      name: "Hot Chocolate Bar",
+      emoji: "☕",
+      tagline: "Cosy cocoa with all the toppings",
+      thumbnail: images.food.churros,
+      flyerImage: images.food.churros,
+      details: ["2 hours — $350", "Hot chocolate + delivery, 5 gallons / 80 cups — $200"],
+    },
+    {
+      id: "cotton-candy-extras",
+      name: "Cotton Candy Add-Ons",
+      emoji: "✨",
+      tagline: "LED wands, push pops & glitter bombs",
+      thumbnail: clientGallery.cottonCandyArt[1],
+      flyerImage: clientGallery.cottonCandyArt[1],
+      details: ["20 LED wands — $50", "20 push pops — $40", "20 cups with LED, personalized — $120", "20 glitter bombs — $50"],
     },
     {
       id: "churros",

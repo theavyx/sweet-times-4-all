@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Phone } from "lucide-react";
-import { images } from "@/lib/images";
+import { images, clientGallery } from "@/lib/images";
 
 interface ServiceItem {
   id: string;
@@ -59,11 +59,7 @@ const serviceList: ServiceItem[] = [
     color: "oklch(0.55 0.20 140)",
     textColor: "white",
     emoji: "🎈",
-    // Unsplash: colorful balloon animals at a party
-    popupImages: [
-      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&q=80",
-      "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800&q=80",
-    ],
+    popupImages: clientGallery.balloonTwisting.slice(0, 3),
     pricing: ["1 hr — $150", "2 hrs — $250", "3 hrs — $350", "4 hrs — $450"],
     details: ["Custom balloon sculptures", "Wearable balloon art", "Hats, swords, animals & more", "Great for all ages"],
   },
@@ -74,7 +70,7 @@ const serviceList: ServiceItem[] = [
     color: "oklch(0.68 0.18 350)",
     textColor: "white",
     emoji: "🍭",
-    popupImages: [images.misc.cottonCandyService, images.gallery.foodSnacks1],
+    popupImages: clientGallery.cottonCandyArt,
     pricing: ["1 hr — $200", "2 hrs — $350", "3 hrs — $475"],
     details: ["Artistic cotton candy designs", "Unicorns, flowers & more", "Fresh spun on-site", "Crowd favorite!"],
   },
@@ -90,15 +86,26 @@ const serviceList: ServiceItem[] = [
     details: ["Temporary airbrush tattoos", "Custom designs", "Safe non-toxic inks", "Lasts 3–5 days"],
   },
   {
-    id: "photo-booth",
-    name: "360 Photo Booth",
-    tagline: "Viral-worthy 360° video moments",
-    color: "oklch(0.50 0.16 30)",
+    id: "caricatures",
+    name: "Caricatures",
+    tagline: "Hand-drawn portraits guests take home",
+    color: "oklch(0.52 0.18 220)",
     textColor: "white",
-    emoji: "📸",
-    popupImages: [images.misc.photoBoothService, images.misc.photoBoothService2, images.misc.photoBoothService3],
-    pricing: ["2 hrs — $400", "3 hrs — $550", "4 hrs — $700"],
-    details: ["360° slow-motion video", "Instant sharing", "Custom overlays available", "Attendant included"],
+    emoji: "✏️",
+    popupImages: [clientGallery.caricatures],
+    pricing: ["$175/hr", "2 hour minimum"],
+    details: ["Live hand-drawn caricatures", "A keepsake for every guest", "Great for all ages", "2 hour minimum booking"],
+  },
+  {
+    id: "glitter-tattoos",
+    name: "Glitter Tattoos",
+    tagline: "Sparkling temporary tattoo art",
+    color: "oklch(0.58 0.20 330)",
+    textColor: "white",
+    emoji: "💎",
+    popupImages: [images.gallery.glitterBar1, images.gallery.glitterBar2],
+    pricing: ["1 hr — $165", "More than 1 hr — $150/hr"],
+    details: ["Cosmetic-grade glitter", "Temporary and skin-safe", "Wide design selection", "Popular with kids & teens"],
   },
   {
     id: "balloon-favors",
@@ -107,11 +114,7 @@ const serviceList: ServiceItem[] = [
     color: "oklch(0.55 0.16 170)",
     textColor: "white",
     emoji: "🎀",
-    // Unsplash: colorful party balloons
-    popupImages: [
-      "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=800&q=80",
-      "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800&q=80",
-    ],
+    popupImages: clientGallery.balloonTwisting.slice(2, 4),
     pricing: ["Per balloon — varies", "Bulk pricing available", "Custom designs on request"],
     details: ["Pre-made balloon favors", "Custom colors & themes", "Great party takeaways", "Minimum order applies"],
   },
@@ -135,12 +138,12 @@ export default function ServicesSection() {
               className="inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-4"
               style={{ background: "oklch(0.72 0.22 340 / 0.1)", color: "oklch(0.60 0.22 340)", fontFamily: "'Nunito', sans-serif" }}
             >
-              What We Offer
+              Hands-On Fun
             </div>
             <h2
               style={{ fontFamily: "'Fredoka One', cursive", fontSize: "clamp(1.8rem, 4.5vw, 2.8rem)", color: "oklch(0.18 0.02 250)" }}
             >
-              Our <span style={{ color: "oklch(0.72 0.22 340)" }}>Services</span>
+              Party <span style={{ color: "oklch(0.72 0.22 340)" }}>Art &amp; Activities</span>
             </h2>
             <p className="text-gray-500 mt-3 max-w-xl mx-auto" style={{ fontFamily: "'Nunito', sans-serif" }}>
               Tap any service to see full pricing, details, and photos.

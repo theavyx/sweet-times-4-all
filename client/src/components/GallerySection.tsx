@@ -5,22 +5,33 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import { images } from "@/lib/images";
+import { images, clientGallery } from "@/lib/images";
 
 
-type Category = "all" | "face-painting" | "glitter" | "characters" | "food" | "photo-booths";
+type Category = "all" | "face-painting" | "glitter" | "balloon-twisting" | "characters" | "entertainment" | "games" | "food" | "photo-booths";
 
 const categories: { id: Category; label: string; emoji: string; color: string }[] = [
   { id: "all",           label: "All Photos",    emoji: "📸", color: "#ff6b9d" },
   { id: "face-painting", label: "Face Painting",  emoji: "🎨", color: "#4d96ff" },
   { id: "glitter",       label: "Glitter Bar",    emoji: "✨", color: "#c77dff" },
+  { id: "balloon-twisting", label: "Balloon Twisting", emoji: "🎈", color: "#22a06b" },
   { id: "characters",    label: "Characters",     emoji: "🎭", color: "#e8195a" },
+  { id: "entertainment", label: "Entertainment",  emoji: "🎪", color: "#7c3aed" },
+  { id: "games",         label: "Games & Events", emoji: "🎯", color: "#0ea5e9" },
   { id: "food",          label: "Food & Treats",  emoji: "🍭", color: "#22c55e" },
   { id: "photo-booths",  label: "Photo Booths",   emoji: "📷", color: "#f97316" },
 ];
 
 const photosByCategory: Record<Category, string[]> = {
   "all": [
+    clientGallery.balloonTwisting[0],
+    clientGallery.djKaraoke[0],
+    clientGallery.partyCharacters[0],
+    clientGallery.reptileAdventure,
+    clientGallery.cottonCandyArt[0],
+    clientGallery.concessions[0],
+    clientGallery.clownShow,
+    clientGallery.caricatures,
     images.gallery.facePainting1,
     images.gallery.facePainting2,
     images.gallery.facePainting3,
@@ -35,18 +46,18 @@ const photosByCategory: Record<Category, string[]> = {
     images.gallery.easter1,
     images.gallery.foodSnacks1,
     images.gallery.foodSnacks2,
-    `/images/misc/IMG_1889.PNG`,
-    `/images/gallery/IMG_1890.PNG`,
-    `/images/gallery/IMG_1891.PNG`,
-    `/images/misc/IMG_1892.PNG`,
-    `/images/gallery/IMG_1894.PNG`,
-    `/images/gallery/IMG_1895.PNG`,
-    `/images/misc/IMG_1896.PNG`,
-    `/images/misc/IMG_1897.PNG`,
-    `/images/misc/IMG_1898.PNG`,
-    `/images/misc/IMG_1899.PNG`,
-    `/images/misc/IMG_1900.PNG`,
-    `/images/gallery/IMG_1901.PNG`,
+    `/images/misc/IMG_1889.webp`,
+    `/images/gallery/IMG_1890.webp`,
+    `/images/gallery/IMG_1891.webp`,
+    `/images/misc/IMG_1892.webp`,
+    `/images/gallery/IMG_1894.webp`,
+    `/images/gallery/IMG_1895.webp`,
+    `/images/misc/IMG_1896.webp`,
+    `/images/misc/IMG_1897.webp`,
+    `/images/misc/IMG_1898.webp`,
+    `/images/misc/IMG_1899.webp`,
+    `/images/misc/IMG_1900.webp`,
+    `/images/gallery/IMG_1901.webp`,
   ],
   "face-painting": [
     images.gallery.facePainting1,
@@ -64,6 +75,7 @@ const photosByCategory: Record<Category, string[]> = {
     images.misc.glitterService3,
   ],
   "characters": [
+    ...clientGallery.partyCharacters,
     images.gallery.santa1,
     images.gallery.santa2,
     images.gallery.santa3,
@@ -72,10 +84,26 @@ const photosByCategory: Record<Category, string[]> = {
     images.addons.characterRentals2,
   ],
   "food": [
+    ...clientGallery.concessions,
+    ...clientGallery.cottonCandyArt,
     images.gallery.foodSnacks1,
     images.gallery.foodSnacks2,
     images.misc.cottonCandyService,
   ],
+  "balloon-twisting": clientGallery.balloonTwisting,
+  "entertainment": [
+    clientGallery.djKaraoke[0],
+    clientGallery.djKaraoke[1],
+    clientGallery.clownShow,
+    clientGallery.reptileAdventure,
+    clientGallery.caricatures,
+  ],
+  "games": [
+    images.misc.photoBoothService20,
+    images.gallery.foodSnacks1,
+    images.gallery.foodSnacks2,
+  ],
+
   "photo-booths": [
     images.misc.photoBoothService,
     images.misc.photoBoothService2,
@@ -140,7 +168,8 @@ export default function GallerySection() {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-2 mb-10"
+          className="flex md:flex-wrap md:justify-center gap-2 mb-10 overflow-x-auto md:overflow-x-visible flex-nowrap md:flex-wrap px-1 pb-2 md:pb-0"
+          style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
         >
           {categories.map((cat) => {
             const isActive = activeCategory === cat.id;
@@ -148,7 +177,7 @@ export default function GallerySection() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className="px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 hover:scale-105"
+                className="px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 hover:scale-105 flex-shrink-0 whitespace-nowrap"
                 style={{
                   background: isActive ? cat.color : "rgba(255,255,255,0.1)",
                   color: isActive ? "white" : "rgba(255,255,255,0.65)",

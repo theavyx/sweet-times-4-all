@@ -1,23 +1,23 @@
 // Sweet Times 4 All — Home Page
-// Section Order (per final brief):
-// 1. Hero (One Stop Party Shop)
-// 2. Mission & Vision (Randy & Selene)
-// 3. Why We Are Different
-// 4. "I Don't Need to Look Anywhere Else" CTA (inside WhyUsSection)
-// 5. Services
-// 6. Build Your Perfect Party
-// 7. Packages
-// 8. Party Characters
-// 9. Catering & More
-// 10. Gallery
-// 11. Customer Reviews + Let's Plan Your Party CTA
-// 12. Footer + Cancellation Policy
+// Customer journey (2026 IA):
+//  1. Hero                     — One Stop Party Shop
+//  2. Why Sweet Times          — trust
+//  3. Featured Packages        — highest-intent offers first
+//  4. Live Entertainment       — DJ, karaoke, shows, photo booths
+//  5. Party Art & Activities   — face painting, balloons, glitter, caricatures
+//  6. Party Characters         — character visits
+//  7. Food & Treats            — food, concessions, sweet treats, rentals
+//  8. Build Your Perfect Party — configurator
+//  9. Our Work                 — filtered galleries
+// 10. About Sweet Times        — Selene & Randy, founder story
+// 11. Footer + booking CTA
 
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import MissionSection from "@/components/MissionSection";
 import WhyUsSection from "@/components/WhyUsSection";
 import ServicesSection from "@/components/ServicesSection";
+import EntertainmentSection from "@/components/EntertainmentSection";
 import PartyBuilderSection from "@/components/PartyBuilderSection";
 import PackagesSection from "@/components/PackagesSection";
 import CharactersSection from "@/components/CharactersSection";
@@ -31,14 +31,15 @@ export default function Home() {
     <div className="min-h-screen">
       <Navbar />
       <HeroSection />
-      <MissionSection />
       <WhyUsSection />
-      <ServicesSection />
-      <PartyBuilderSection />
       <PackagesSection />
+      <EntertainmentSection />
+      <ServicesSection />
       <CharactersSection />
       <FoodSection />
+      <PartyBuilderSection />
       <GallerySection />
+      <MissionSection />
       <FooterSection />
       <StickyBookNow />
     </div>

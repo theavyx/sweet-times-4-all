@@ -6,9 +6,9 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, X, ChevronDown } from "lucide-react";
 
-const LOGO_URL = "/images/brand/logo_original.png";
-const HERO_BG = "/images/brand/hero_bg_landscape.png";
-const MASCOT_WAVING = "/images/brand/mascot_waving.png";
+const LOGO_URL = "/images/brand/logo_original.webp";
+const HERO_BG = "/images/brand/hero_bg_landscape.webp";
+const MASCOT_WAVING = "/images/brand/mascot_waving.webp";
 
 interface BookingFormProps {
   type: "personal" | "corporate";

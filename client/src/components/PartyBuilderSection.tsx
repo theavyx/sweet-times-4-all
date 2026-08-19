@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, ChevronDown, Phone } from "lucide-react";
 import { services, addOns, type Service, type AddOn } from "@/lib/packages";
 
-const MASCOT_NOTEBOOK = "/images/brand/mascot_notebook.png";
+const MASCOT_NOTEBOOK = "/images/brand/mascot_notebook.webp";
 
 interface SelectedService {
   service: Service;
