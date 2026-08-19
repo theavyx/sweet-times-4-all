@@ -26,7 +26,7 @@ const photosByCategory: Record<Category, string[]> = {
   "all": [
     clientGallery.balloonTwisting[0],
     clientGallery.djKaraoke[0],
-    clientGallery.partyCharacters[0],
+    clientGallery.balloonTwisting[1],
     clientGallery.reptileAdventure,
     clientGallery.cottonCandyArt[0],
     clientGallery.concessions[0],
@@ -75,7 +75,6 @@ const photosByCategory: Record<Category, string[]> = {
     images.misc.glitterService3,
   ],
   "characters": [
-    ...clientGallery.partyCharacters,
     images.gallery.santa1,
     images.gallery.santa2,
     images.gallery.santa3,

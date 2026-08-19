@@ -31,7 +31,7 @@ const featuredAddOns = [
     emoji: "🎤",
     price: "$375",
     description: "Professional DJ or karaoke setup to keep the energy high all night long!",
-    image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=80",
+    image: images.gallery.facePainting5,
     color: "oklch(0.72 0.12 210)",
   },
   {
@@ -40,7 +40,7 @@ const featuredAddOns = [
     emoji: "🍫",
     price: "$385",
     description: "Flowing chocolate fountain with dipping treats — the ultimate party indulgence!",
-    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80",
+    image: images.food.sundayBar,
     color: "oklch(0.65 0.15 40)",
   },
   {
@@ -58,7 +58,7 @@ const featuredAddOns = [
     emoji: "🎁",
     price: "$7 each",
     description: "Custom balloon characters — Ninja Turtle, Minion, Grinch & more. Perfect party favors!",
-    image: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=800&q=80",
+    image: images.gallery.glitterBar1,
     color: "oklch(0.72 0.18 60)",
   },
 ];

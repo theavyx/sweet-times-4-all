@@ -32,7 +32,7 @@ function PackageModal({ pkg, onClose }: { pkg: Package; onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative">
-          <img src={pkg.image} alt={pkg.name} className="w-full h-56 object-cover" loading="lazy" />
+          <img src={pkg.image} alt={pkg.name} className="w-full h-56 object-cover" style={{ objectPosition: "center top" }} loading="lazy" />
           <button
             onClick={onClose}
             className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 flex items-center justify-center shadow-md hover:bg-white transition-colors"
@@ -117,6 +117,7 @@ function PackageCard({ pkg, index }: { pkg: Package; index: number }) {
             src={pkg.image}
             alt={pkg.name}
             className="w-full h-44 object-cover transition-transform duration-500 hover:scale-105"
+            style={{ objectPosition: "center top" }}
             loading="lazy"
           />
           {pkg.badge && (

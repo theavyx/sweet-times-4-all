@@ -54,7 +54,7 @@ const entertainmentList: EntertainmentItem[] = [
     id: "clown-show",
     name: "Clown Show",
     tagline: "Classic clowning, comedy and party fun",
-    color: "oklch(0.60 0.20 30)",
+    color: "oklch(0.56 0.20 30)",
     emoji: "🤡",
     popupImages: [clientGallery.clownShow],
     pricing: ["1 hr — $375"],
@@ -74,7 +74,7 @@ const entertainmentList: EntertainmentItem[] = [
     id: "game-hosting",
     name: "Game & Event Hosting",
     tagline: "A host to run the games and keep kids busy",
-    color: "oklch(0.58 0.19 200)",
+    color: "oklch(0.52 0.19 200)",
     emoji: "🎯",
     popupImages: [images.misc.photoBoothService20],
     pricing: ["Up to 20 kids — $185/hr", "Up to 40 kids — $235/hr"],
@@ -148,7 +148,7 @@ export default function EntertainmentSection() {
                 <h3 className="font-bold mb-1 leading-tight" style={{ fontFamily: "'Fredoka One', cursive", color: "white", fontSize: "1rem" }}>
                   {s.name}
                 </h3>
-                <p className="text-xs leading-snug opacity-80" style={{ color: "white", fontFamily: "'Nunito', sans-serif" }}>
+                <p className="text-xs leading-snug opacity-95" style={{ color: "white", fontFamily: "'Nunito', sans-serif" }}>
                   {s.tagline}
                 </p>
               </motion.button>

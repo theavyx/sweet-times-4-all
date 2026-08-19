@@ -23,7 +23,7 @@ const serviceList: ServiceItem[] = [
     id: "face-painting",
     name: "Face Painting",
     tagline: "Professional designs for all ages",
-    color: "oklch(0.72 0.22 340)",
+    color: "oklch(0.59 0.22 340)",
     textColor: "white",
     emoji: "🎨",
     popupImages: [images.gallery.facePainting1, images.gallery.facePainting2, images.gallery.facePainting3],
@@ -45,7 +45,7 @@ const serviceList: ServiceItem[] = [
     id: "glitter-bar",
     name: "Glitter Bar",
     tagline: "Sparkle & shine for everyone",
-    color: "oklch(0.62 0.20 310)",
+    color: "oklch(0.58 0.20 310)",
     textColor: "white",
     emoji: "✨",
     popupImages: [images.gallery.glitterBar1, images.gallery.glitterBar2, images.misc.glitterService2],
@@ -67,7 +67,7 @@ const serviceList: ServiceItem[] = [
     id: "cotton-candy-art",
     name: "Cotton Candy Art",
     tagline: "Edible art that wows the crowd",
-    color: "oklch(0.68 0.18 350)",
+    color: "oklch(0.58 0.18 350)",
     textColor: "white",
     emoji: "🍭",
     popupImages: clientGallery.cottonCandyArt,
@@ -111,7 +111,7 @@ const serviceList: ServiceItem[] = [
     id: "balloon-favors",
     name: "Balloon Favors",
     tagline: "Take-home balloon keepsakes",
-    color: "oklch(0.55 0.16 170)",
+    color: "oklch(0.53 0.16 170)",
     textColor: "white",
     emoji: "🎀",
     popupImages: clientGallery.balloonTwisting.slice(2, 4),
@@ -173,7 +173,7 @@ export default function ServicesSection() {
                   {s.name}
                 </h3>
                 <p
-                  className="text-xs leading-snug opacity-80"
+                  className="text-xs leading-snug opacity-95"
                   style={{ color: s.textColor, fontFamily: "'Nunito', sans-serif" }}
                 >
                   {s.tagline}

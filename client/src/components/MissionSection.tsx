@@ -7,6 +7,15 @@ import { Heart, Star, Sparkles } from "lucide-react";
 
 const FOUNDERS_PHOTO = "/images/team/team-founders-01.webp";
 
+const teamBoards = [
+  { src: "/images/team/team-staff-01.webp",            alt: "Sweet Times 4 All staff team" },
+  { src: "/images/team/team-face-painters-01.webp",    alt: "Sweet Times 4 All face painters" },
+  { src: "/images/team/team-face-painters-02.webp",    alt: "More Sweet Times 4 All face painters" },
+  { src: "/images/team/team-balloon-twisters-01.webp", alt: "Sweet Times 4 All balloon twisters" },
+  { src: "/images/team/team-caricaturists-01.webp",    alt: "Sweet Times 4 All caricature artists" },
+  { src: "/images/team/team-other-artists-01.webp",    alt: "Other Sweet Times 4 All performers" },
+];
+
 const values = [
   {
     icon: <Heart size={28} />,
@@ -191,6 +200,65 @@ export default function MissionSection() {
             </motion.div>
           ))}
         </div>
+
+        {/* Meet the team — real people behind the parties */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-12"
+        >
+          <div className="text-center mb-6">
+            <h3
+              style={{
+                fontFamily: "'Fredoka One', cursive",
+                fontSize: "clamp(1.3rem, 3vw, 1.9rem)",
+                color: "oklch(0.18 0.02 250)",
+              }}
+            >
+              Meet the <span style={{ color: "oklch(0.60 0.22 340)" }}>Team</span>
+            </h3>
+            <p
+              className="mt-2 max-w-xl mx-auto"
+              style={{ fontFamily: "'Nunito', sans-serif", color: "oklch(0.42 0.02 250)" }}
+            >
+              Face painters, balloon twisters, caricaturists and performers — the people
+              who show up and make your event happen.
+            </p>
+          </div>
+
+          <div
+            className="flex gap-4 overflow-x-auto md:grid md:grid-cols-3 lg:grid-cols-6 md:overflow-visible pb-3 md:pb-0 px-1"
+            style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
+          >
+            {teamBoards.map((t, i) => (
+              <motion.div
+                key={t.src}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: Math.min(i * 0.06, 0.3), duration: 0.4 }}
+                className="flex-shrink-0 md:flex-shrink w-[62vw] sm:w-[40vw] md:w-auto"
+              >
+                <img
+                  src={t.src}
+                  alt={t.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full"
+                  style={{
+                    aspectRatio: "2 / 3",
+                    objectFit: "cover",
+                    borderRadius: "1rem",
+                    boxShadow: "0 6px 20px rgba(0,0,0,0.10)",
+                    background: "white",
+                  }}
+                />
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
 
         {/* CTAs */}
         <motion.div

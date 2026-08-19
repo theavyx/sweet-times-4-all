@@ -171,6 +171,9 @@ export const clientGallery = {
     "/images/gallery/concessions/concessions-01.webp",
     "/images/gallery/concessions/concessions-02.webp",
   ],
+  // NOTE: these four collages contain third-party licensed characters
+  // (Mickey, Minions, Elmo, Cookie Monster, princesses). Held back from the
+  // published gallery alongside the roster images, pending client approval.
   partyCharacters: [
     "/images/gallery/party-characters/party-characters-01.webp",
     "/images/gallery/party-characters/party-characters-02.webp",

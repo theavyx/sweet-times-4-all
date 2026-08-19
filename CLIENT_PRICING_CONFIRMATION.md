@@ -38,3 +38,16 @@ Glitter Tattoos 1hr $165, $150/hr after · Mexican Corn 2hr/50 servings $350
 Chocolate Fountain 2hr $450 · Hot Chocolate Bar 2hr $350 · Margarita Bar full set-up $550
 Cotton Candy / Popcorn / Shave Ice 2hr up to 100 $300, 3hr up to 200 $450
 Cotton candy add-ons: LED wands $50, push pops $40, personalized LED cups $120, glitter bombs $50
+
+
+## D. PACKAGE IMAGERY — resolved, one gap remaining
+All 11 package cards, 7 builder services, 13 add-ons/rentals and 8 food items now use
+the client's own branded flyers/photography. Zero Unsplash stock remains site-wide.
+
+STILL MISSING: the Cinco de Mayo package flyer (IMG_1864). The card currently uses
+the client's Nacho Bar flyer, which matches the package's headline inclusion
+("Nacho Snack Bar, 50 servings") and Mexican theme. Supply IMG_1864 to replace it.
+
+ALSO CONFIRM: the Birthday Fun flyer (IMG_1871) shows 3HRS $599, while the
+"Services & Pricing List" shows Birthday Fun Package 3 HOURS $600. Site pricing
+left unchanged pending your answer.
