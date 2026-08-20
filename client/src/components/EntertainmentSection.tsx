@@ -46,7 +46,7 @@ const entertainmentList: EntertainmentItem[] = [
     tagline: "A live magic performance for your guests",
     color: "oklch(0.45 0.18 300)",
     emoji: "🎩",
-    popupImages: [images.gallery.facePainting1],
+    popupImages: [], // NO MAGIC SHOW PHOTO SUPPLIED — request from client
     pricing: ["40 min — $385"],
     details: ["Live performance", "Interactive with the audience", "Great centrepiece for a party"],
   },
@@ -76,7 +76,7 @@ const entertainmentList: EntertainmentItem[] = [
     tagline: "A host to run the games and keep kids busy",
     color: "oklch(0.52 0.19 200)",
     emoji: "🎯",
-    popupImages: [images.misc.photoBoothService20],
+    popupImages: [images.misc.gamesEvents],
     pricing: ["Up to 20 kids — $185/hr", "Up to 40 kids — $235/hr"],
     details: ["Hosted group games", "Keeps guests engaged", "Scales with your headcount"],
   },
@@ -86,7 +86,7 @@ const entertainmentList: EntertainmentItem[] = [
     tagline: "Viral-worthy 360° video moments",
     color: "oklch(0.50 0.16 30)",
     emoji: "📸",
-    popupImages: [images.misc.photoBoothService, images.misc.photoBoothService2, images.misc.photoBoothService3],
+    popupImages: [images.misc.photoBooth360, images.misc.photoBoothAir],
     pricing: ["2 hrs — $425"],
     details: ["360° slow-motion video", "Instant sharing", "Custom overlays available", "Attendant included"],
   },
@@ -96,7 +96,7 @@ const entertainmentList: EntertainmentItem[] = [
     tagline: "High-resolution prints your guests take home",
     color: "oklch(0.52 0.17 250)",
     emoji: "🖼️",
-    popupImages: [images.misc.photoBoothService4, images.misc.photoBoothService5],
+    popupImages: [images.misc.photoBoothAir, images.misc.photoBooth360],
     pricing: ["Ask for current pricing"],
     details: ["4x6 high-resolution prints", "Fits up to 6–8 people", "Take-home keepsakes"],
   },
@@ -139,18 +139,49 @@ export default function EntertainmentSection() {
                 viewport={{ once: true }}
                 transition={{ delay: Math.min(i * 0.05, 0.2), duration: 0.35 }}
                 onClick={() => setSelected(s)}
-                className="group rounded-2xl p-5 text-left transition-all duration-300 cursor-pointer"
+                className="group rounded-2xl overflow-hidden text-left transition-all duration-300 cursor-pointer flex flex-col"
                 style={{ background: s.color }}
-                whileHover={{ scale: 1.05, boxShadow: `0 12px 32px ${s.color}60` }}
+                whileHover={{ scale: 1.04, boxShadow: `0 12px 32px ${s.color}60` }}
                 whileTap={{ scale: 0.97 }}
+                aria-label={`${s.name} — view pricing and book by phone`}
               >
-                <div className="text-3xl mb-3">{s.emoji}</div>
-                <h3 className="font-bold mb-1 leading-tight" style={{ fontFamily: "'Fredoka One', cursive", color: "white", fontSize: "1rem" }}>
-                  {s.name}
-                </h3>
-                <p className="text-xs leading-snug opacity-95" style={{ color: "white", fontFamily: "'Nunito', sans-serif" }}>
-                  {s.tagline}
-                </p>
+                <div className="relative w-full overflow-hidden" style={{ aspectRatio: "4 / 3", background: s.color }}>
+                  {s.popupImages.length > 0 ? (
+                    <img
+                      src={s.popupImages[0]}
+                      alt={s.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full transition-transform duration-500 group-hover:scale-110"
+                      style={{ objectFit: "cover", objectPosition: "center top" }}
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center" style={{ fontSize: "3rem" }}>
+                      {s.emoji}
+                    </div>
+                  )}
+                  <div
+                    className="absolute top-2 left-2 w-9 h-9 rounded-full flex items-center justify-center"
+                    style={{ background: "rgba(255,255,255,0.92)", fontSize: "1.15rem", boxShadow: "0 2px 8px rgba(0,0,0,0.18)" }}
+                    aria-hidden="true"
+                  >
+                    {s.emoji}
+                  </div>
+                </div>
+                <div className="p-4 flex-1 flex flex-col">
+                  <h3 className="font-bold mb-1 leading-tight" style={{ fontFamily: "'Fredoka One', cursive", color: "white", fontSize: "1rem" }}>
+                    {s.name}
+                  </h3>
+                  <p className="text-xs leading-snug opacity-95 mb-3" style={{ color: "white", fontFamily: "'Nunito', sans-serif" }}>
+                    {s.tagline}
+                  </p>
+                  <span
+                    className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold"
+                    style={{ color: "white", fontFamily: "'Nunito', sans-serif" }}
+                  >
+                    <Phone size={12} /> Tap to book
+                  </span>
+                </div>
               </motion.button>
             ))}
           </div>
@@ -200,7 +231,7 @@ export default function EntertainmentSection() {
               </div>
 
               {selected.popupImages.length > 0 && (
-                <div className="flex gap-2 p-2 overflow-x-auto">
+                <div className="flex gap-2 p-2 overflow-x-auto overflow-y-hidden snap-x snap-mandatory" style={{ scrollbarWidth: "none", touchAction: "pan-x", overscrollBehaviorX: "contain", WebkitOverflowScrolling: "touch" }}>
                   {selected.popupImages.map((src, i) => (
                     <img
                       key={i}
@@ -208,7 +239,7 @@ export default function EntertainmentSection() {
                       alt={`${selected.name} example ${i + 1}`}
                       loading="lazy"
                       decoding="async"
-                      className="rounded-xl flex-shrink-0"
+                      className="rounded-xl flex-shrink-0 snap-center"
                       style={{ width: "min(60vw, 240px)", aspectRatio: "3 / 4", objectFit: "cover", objectPosition: "center top" }}
                     />
                   ))}

@@ -25,6 +25,7 @@ import PackagesSection from "@/components/PackagesSection";
 import CharactersSection from "@/components/CharactersSection";
 import FoodSection from "@/components/FoodSection";
 import GallerySection from "@/components/GallerySection";
+import ReviewsSection from "@/components/ReviewsSection";
 import FooterSection from "@/components/FooterSection";
 import StickyBookNow from "@/components/StickyBookNow";
 
@@ -42,6 +43,7 @@ export default function Home() {
       <CharactersSection />
       <FoodSection />
       <PartyBuilderSection />
+      <ReviewsSection />
       <GallerySection />
       <FooterSection />
       <StickyBookNow />

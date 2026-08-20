@@ -15,7 +15,7 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
-    src: images.misc.photoBoothService20,
+    src: images.misc.gamesEvents,
     title: "Games & Group Events",
     blurb: "Tug-of-war, hoops and hosted games that get every kid involved.",
     color: "oklch(0.45 0.16 210)",
@@ -92,17 +92,20 @@ export default function ExperiencesSection() {
         </motion.div>
 
         <div
-          className="flex gap-5 overflow-x-auto md:grid md:grid-cols-2 lg:grid-cols-3 md:overflow-visible pb-4 md:pb-0 px-1"
-          style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
+          className="flex gap-5 overflow-x-auto overflow-y-hidden snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 md:overflow-visible md:snap-none pb-4 md:pb-0 px-1"
+          style={{
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+            WebkitOverflowScrolling: "touch",
+            touchAction: "pan-x",
+            overscrollBehaviorX: "contain",
+            scrollPaddingLeft: "0.25rem",
+          }}
         >
-          {experiences.map((e, i) => (
-            <motion.figure
+          {experiences.map((e) => (
+            <figure
               key={e.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: Math.min(i * 0.06, 0.3), duration: 0.45 }}
-              className="flex-shrink-0 md:flex-shrink w-[78vw] sm:w-[52vw] md:w-auto rounded-2xl overflow-hidden bg-white"
+              className="flex-shrink-0 md:flex-shrink w-[78vw] sm:w-[52vw] md:w-auto rounded-2xl overflow-hidden bg-white snap-center md:snap-align-none"
               style={{ boxShadow: "0 8px 26px rgba(0,0,0,0.10)" }}
             >
               <img
@@ -131,7 +134,7 @@ export default function ExperiencesSection() {
                   {e.blurb}
                 </p>
               </figcaption>
-            </motion.figure>
+            </figure>
           ))}
         </div>
 

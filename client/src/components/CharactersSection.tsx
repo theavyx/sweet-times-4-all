@@ -153,7 +153,7 @@ function CharacterPopup({ character, onClose }: { character: Character; onClose:
         </div>
 
         {character.popupImages.length > 1 && (
-          <div className="flex gap-2 px-5 py-3 overflow-x-auto">
+          <div className="flex gap-2 px-5 py-3 overflow-x-auto overflow-y-hidden snap-x snap-mandatory" style={{ scrollbarWidth: "none", touchAction: "pan-x", overscrollBehaviorX: "contain", WebkitOverflowScrolling: "touch" }}>
             {character.popupImages.map((img, i) => (
               <button
                 key={i}

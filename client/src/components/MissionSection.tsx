@@ -229,17 +229,19 @@ export default function MissionSection() {
           </div>
 
           <div
-            className="flex gap-4 overflow-x-auto md:grid md:grid-cols-3 lg:grid-cols-6 md:overflow-visible pb-3 md:pb-0 px-1"
-            style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
+            className="flex gap-4 overflow-x-auto overflow-y-hidden snap-x snap-mandatory md:grid md:grid-cols-3 lg:grid-cols-6 md:overflow-visible md:snap-none pb-3 md:pb-0 px-1"
+            style={{
+              scrollbarWidth: "none",
+              msOverflowStyle: "none",
+              WebkitOverflowScrolling: "touch",
+              touchAction: "pan-x",
+              overscrollBehaviorX: "contain",
+            }}
           >
-            {teamBoards.map((t, i) => (
-              <motion.div
+            {teamBoards.map((t) => (
+              <div
                 key={t.src}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: Math.min(i * 0.06, 0.3), duration: 0.4 }}
-                className="flex-shrink-0 md:flex-shrink w-[62vw] sm:w-[40vw] md:w-auto"
+                className="flex-shrink-0 md:flex-shrink w-[62vw] sm:w-[40vw] md:w-auto snap-center md:snap-align-none"
               >
                 <img
                   src={t.src}
@@ -255,7 +257,7 @@ export default function MissionSection() {
                     background: "white",
                   }}
                 />
-              </motion.div>
+              </div>
             ))}
           </div>
         </motion.div>

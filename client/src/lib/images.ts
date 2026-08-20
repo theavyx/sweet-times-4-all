@@ -112,8 +112,13 @@ export const images = {
     photoBoothService6: `/images/misc/IMG_1898.webp`,
     photoBoothService7: `/images/misc/IMG_1899.webp`,
     photoBoothService8: `/images/misc/IMG_1900.webp`,
+    // Group games & event hosting collage (tug-of-war, hoops, bouncers)
+    gamesEvents: `/images/misc/IMG_1900.webp`,
     photoBoothService9: `/images/gallery/IMG_1901.webp`,
     photoBoothService10: `/images/misc/IMG_1902.webp`,
+    // Verified real photo-booth photos (lit venue, booth rig)
+    photoBooth360: `/images/misc/IMG_1902.webp`,
+    photoBoothAir: `/images/misc/IMG_1903.webp`,
     photoBoothService11: `/images/misc/IMG_1903.webp`,
     photoBoothService12: `/images/misc/IMG_1904.webp`,
     photoBoothService13: `/images/misc/IMG_1905.webp`,

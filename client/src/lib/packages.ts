@@ -343,7 +343,7 @@ export const addOns: AddOn[] = [
     emoji: "🎮",
     price: 185,
     description: "1 hour of organized party games — fun for all ages!",
-    image: images.misc.photoBoothService20,
+    image: images.misc.gamesEvents,
   },
   {
     id: "balloon-favors",

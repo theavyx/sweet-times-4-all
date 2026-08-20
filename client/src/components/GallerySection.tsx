@@ -46,18 +46,12 @@ const photosByCategory: Record<Category, string[]> = {
     images.gallery.easter1,
     images.gallery.foodSnacks1,
     images.gallery.foodSnacks2,
-    `/images/misc/IMG_1889.webp`,
     `/images/gallery/IMG_1890.webp`,
     `/images/gallery/IMG_1891.webp`,
     `/images/misc/IMG_1892.webp`,
-    `/images/gallery/IMG_1894.webp`,
-    `/images/gallery/IMG_1895.webp`,
-    `/images/misc/IMG_1896.webp`,
-    `/images/misc/IMG_1897.webp`,
-    `/images/misc/IMG_1898.webp`,
-    `/images/misc/IMG_1899.webp`,
-    `/images/misc/IMG_1900.webp`,
-    `/images/gallery/IMG_1901.webp`,
+    images.misc.gamesEvents,
+    images.misc.photoBooth360,
+    images.misc.photoBoothAir,
   ],
   "face-painting": [
     images.gallery.facePainting1,
@@ -98,24 +92,16 @@ const photosByCategory: Record<Category, string[]> = {
     clientGallery.caricatures,
   ],
   "games": [
-    images.misc.photoBoothService20,
+    images.misc.gamesEvents,
     images.gallery.foodSnacks1,
     images.gallery.foodSnacks2,
   ],
 
+  // Verified photo-booth photos only. The previous list mixed in pricing flyers,
+  // caricature drawings and licensed-character mascots.
   "photo-booths": [
-    images.misc.photoBoothService,
-    images.misc.photoBoothService2,
-    images.misc.photoBoothService3,
-    images.misc.photoBoothService4,
-    images.misc.photoBoothService5,
-    images.misc.photoBoothService6,
-    images.misc.photoBoothService7,
-    images.misc.photoBoothService8,
-    images.misc.photoBoothService9,
-    images.misc.photoBoothService10,
-    images.misc.photoBoothService11,
-    images.misc.photoBoothService12,
+    images.misc.photoBooth360,
+    images.misc.photoBoothAir,
   ],
 };
 
@@ -167,8 +153,14 @@ export default function GallerySection() {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex md:flex-wrap md:justify-center gap-2 mb-10 overflow-x-auto md:overflow-x-visible flex-nowrap md:flex-wrap px-1 pb-2 md:pb-0"
-          style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
+          className="flex md:flex-wrap md:justify-center gap-2 mb-10 overflow-x-auto overflow-y-hidden md:overflow-visible flex-nowrap md:flex-wrap px-1 pb-2 md:pb-0 snap-x md:snap-none"
+          style={{
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+            WebkitOverflowScrolling: "touch",
+            touchAction: "pan-x",
+            overscrollBehaviorX: "contain",
+          }}
         >
           {categories.map((cat) => {
             const isActive = activeCategory === cat.id;
@@ -176,7 +168,7 @@ export default function GallerySection() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className="px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 hover:scale-105 flex-shrink-0 whitespace-nowrap"
+                className="px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 hover:scale-105 flex-shrink-0 whitespace-nowrap snap-start"
                 style={{
                   background: isActive ? cat.color : "rgba(255,255,255,0.1)",
                   color: isActive ? "white" : "rgba(255,255,255,0.65)",

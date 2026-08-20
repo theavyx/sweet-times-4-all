@@ -51,3 +51,17 @@ the client's Nacho Bar flyer, which matches the package's headline inclusion
 ALSO CONFIRM: the Birthday Fun flyer (IMG_1871) shows 3HRS $599, while the
 "Services & Pricing List" shows Birthday Fun Package 3 HOURS $600. Site pricing
 left unchanged pending your answer.
+
+## E. PHOTOS STILL NEEDED FROM CLIENT
+1. **Magic Show** — no magic-show photo exists in any supplied asset. The tile
+   currently shows a large emoji on a coloured panel as an honest fallback.
+2. **Cinco de Mayo flyer (IMG_1864)** — still missing (see section D).
+
+## F. MISLABELLED ASSETS CORRECTED (for your records)
+Several `images.misc.photoBoothService*` keys did not depict photo booths:
+- IMG_1893 = Party Characters pricing flyer (was on the 360 Photo Booth tile)
+- IMG_1896/1897/1898 = licensed-character mascot photos (was on Air Photo Booth
+  tile and in the "All Photos" gallery — both removed under the character hold)
+- IMG_1912 = Sweet Treats pricing flyer (was on the "Games & Group Events" card)
+- IMG_1889 = balloon/character photos (was on the Airbrush Art tile)
+Verified real photo-booth photos are IMG_1902 and IMG_1903.

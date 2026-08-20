@@ -81,7 +81,7 @@ const serviceList: ServiceItem[] = [
     color: "oklch(0.50 0.18 260)",
     textColor: "white",
     emoji: "🖌️",
-    popupImages: [images.misc.airbrushService, images.misc.glitterService3],
+    popupImages: [images.gallery.facePainting3, images.gallery.facePainting6],
     pricing: ["1 hr — $175", "2 hrs — $300", "3 hrs — $400"],
     details: ["Temporary airbrush tattoos", "Custom designs", "Safe non-toxic inks", "Lasts 3–5 days"],
   },
@@ -160,29 +160,54 @@ export default function ServicesSection() {
                 viewport={{ once: true }}
                 transition={{ delay: Math.min(i * 0.05, 0.2), duration: 0.35 }}
                 onClick={() => setSelected(s)}
-                className="group rounded-2xl p-5 text-left transition-all duration-300 cursor-pointer"
+                className="group rounded-2xl overflow-hidden text-left transition-all duration-300 cursor-pointer flex flex-col"
                 style={{ background: s.color }}
-                whileHover={{ scale: 1.05, boxShadow: `0 12px 32px ${s.color}60` }}
+                whileHover={{ scale: 1.04, boxShadow: `0 12px 32px ${s.color}60` }}
                 whileTap={{ scale: 0.97 }}
+                aria-label={`${s.name} — view pricing and book by phone`}
               >
-                <div className="text-3xl mb-3">{s.emoji}</div>
-                <h3
-                  className="font-bold mb-1 leading-tight"
-                  style={{ fontFamily: "'Fredoka One', cursive", color: s.textColor, fontSize: "1rem" }}
-                >
-                  {s.name}
-                </h3>
-                <p
-                  className="text-xs leading-snug opacity-95"
-                  style={{ color: s.textColor, fontFamily: "'Nunito', sans-serif" }}
-                >
-                  {s.tagline}
-                </p>
-                <div
-                  className="mt-3 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity"
-                  style={{ color: s.textColor, fontFamily: "'Nunito', sans-serif" }}
-                >
-                  Tap for details →
+                <div className="relative w-full overflow-hidden" style={{ aspectRatio: "4 / 3", background: s.color }}>
+                  {s.popupImages.length > 0 ? (
+                    <img
+                      src={s.popupImages[0]}
+                      alt={s.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full transition-transform duration-500 group-hover:scale-110"
+                      style={{ objectFit: "cover", objectPosition: "center top" }}
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center" style={{ fontSize: "3rem" }}>
+                      {s.emoji}
+                    </div>
+                  )}
+                  <div
+                    className="absolute top-2 left-2 w-9 h-9 rounded-full flex items-center justify-center"
+                    style={{ background: "rgba(255,255,255,0.92)", fontSize: "1.15rem", boxShadow: "0 2px 8px rgba(0,0,0,0.18)" }}
+                    aria-hidden="true"
+                  >
+                    {s.emoji}
+                  </div>
+                </div>
+                <div className="p-4 flex-1 flex flex-col">
+                  <h3
+                    className="font-bold mb-1 leading-tight"
+                    style={{ fontFamily: "'Fredoka One', cursive", color: s.textColor, fontSize: "1rem" }}
+                  >
+                    {s.name}
+                  </h3>
+                  <p
+                    className="text-xs leading-snug opacity-95 mb-3"
+                    style={{ color: s.textColor, fontFamily: "'Nunito', sans-serif" }}
+                  >
+                    {s.tagline}
+                  </p>
+                  <span
+                    className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold"
+                    style={{ color: s.textColor, fontFamily: "'Nunito', sans-serif" }}
+                  >
+                    <Phone size={12} /> Tap to book
+                  </span>
                 </div>
               </motion.button>
             ))}
